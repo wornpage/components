@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "baselineReleaseTag": "components-2026.10.02",
+  "baselineReleaseTag": "components-2026.12.20",
   "packages": {
     "alert": {
       "version": "0.1.3",

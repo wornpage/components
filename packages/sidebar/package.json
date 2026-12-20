@@ -1,6 +1,6 @@
 {
   "name": "@wornpage/sidebar",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Svelte 5 sidebar navigation component — collapsible groups, keyboard nav, search, favorites, recent items, drag-to-reorder",
   "type": "module",
   "wornpage": {

@@ -262,7 +262,7 @@
     },
     "packages/sidebar": {
       "name": "@wornpage/sidebar",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "devDependencies": {
         "@sveltejs/vite-plugin-svelte": "^7.2.0",
         "vite": "^8.1.5",

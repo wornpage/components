@@ -23,7 +23,7 @@ const rawHtmlDirective = `{${'@'}html`;
 describe('package delivery', () => {
 	test('declares the next browser-bundle contract revision', () => {
 		expect(packageManifest.name).toBe('@wornpage/sidebar');
-		expect(packageManifest.version).toBe('0.1.9');
+		expect(packageManifest.version).toBe('0.1.10');
 		expect(packageManifest.wornpage).toEqual({ contractVersion: 2, delivery: 'browser-bundle' });
 		expect(packageManifest.main).toBe('./dist/worn-sidebar.js');
 		expect(packageManifest.svelte).toBe('./src/index.ts');
@@ -428,6 +428,14 @@ describe('keyboard focus', () => {
 });
 
 describe('context menu', () => {
+	test('uses the narrowed item id for both menu actions and the pin label', () => {
+		expect(sidebarSource).toMatch(/\{#if contextMenu\}\s*\{@const menuItemId = contextMenu\}/u);
+		for (const action of ['toggleFavorite', 'favorites.has', 'hideItem']) {
+			expect(sidebarSource).toContain(action + '(menuItemId)');
+			expect(sidebarSource).not.toContain(action + '(contextMenu)');
+		}
+	});
+
 	test('uses a real control for backdrop dismissal', () => {
 		expect(sidebarSource).toContain('<button type="button" class="worn-menu-backdrop" aria-label="Close menu" onclick={closeContextMenu}></button>');
 		expect(sidebarSource).not.toContain('<div class="worn-menu-backdrop"');

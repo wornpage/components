@@ -334,13 +334,14 @@
 </nav>
 
 {#if contextMenu}
+	{@const menuItemId = contextMenu}
 	<button type="button" class="worn-menu-backdrop" aria-label="Close menu" onclick={closeContextMenu}></button>
 	<div class="worn-context-menu">
-		<button type="button" onclick={() => { toggleFavorite(contextMenu); closeContextMenu(); }}>
+		<button type="button" onclick={() => { toggleFavorite(menuItemId); closeContextMenu(); }}>
 			<svg class="worn-context-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3v4l-3 3v2h12v-2l-3-3V3z"/></svg>
-			{favorites.has(contextMenu) ? 'Unpin' : 'Pin'}
+			{favorites.has(menuItemId) ? 'Unpin' : 'Pin'}
 		</button>
-		<button type="button" onclick={() => hideItem(contextMenu)}>
+		<button type="button" onclick={() => hideItem(menuItemId)}>
 			<svg class="worn-context-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20"/><path d="M6.7 6.7C4.8 8.1 3.4 10.2 3 12c1.7 4 5 7 9 7 1.7 0 3.2-.5 4.6-1.3"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A9.7 9.7 0 0 1 12 5c4 0 7.3 3 9 7a12.6 12.6 0 0 1-1.5 2.5"/></svg>
 			Hide from sidebar
 		</button>
